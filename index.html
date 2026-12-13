@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketTerm — Support</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #18a957;
+      --border: #d2d2d7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141b;
+        --surface: #171f2a;
+        --text: #f2f4f8;
+        --muted: #9aa5b1;
+        --accent: #3ddc84;
+        --border: #263241;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    nav {
+      margin-top: 16px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    h2 {
+      margin-top: 32px;
+      font-size: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PocketTerm Support</h1>
+      <p class="subtitle">Native SSH terminal client for iPhone and iPad.</p>
+      <nav>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Barent/pocketterm-support/issues">Report an Issue / Contact Support</a>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Getting Help</h2>
+      <p>
+        Need help with PocketTerm, found a bug, or have a feature request?
+        Open an issue on our public support tracker:
+      </p>
+      <p>
+        <strong><a href="https://github.com/Barent/pocketterm-support/issues/new">Open a Support Ticket on GitHub &rarr;</a></strong>
+      </p>
+      <p>
+        When reporting an issue, please include your device model, iOS/iPadOS version,
+        and steps to reproduce (never include private passwords or API tokens).
+      </p>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="card">
+        <h3>How do I connect to an SSH server?</h3>
+        <p>
+          Tap <strong>+</strong> on the home screen, enter your server's hostname or IP address,
+          port (default <code>22</code>), username, and password (or choose <strong>None</strong>
+          for Tailscale SSH). Passwords are stored locally in the iOS Keychain.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>How does Tailscale SSH integration work?</h3>
+        <p>
+          Tap the <strong>Tailscale</strong> button on the home screen and paste a personal API token
+          created at <code>login.tailscale.com/admin/settings/keys</code> with the
+          <code>devices:core:read</code> scope. Make sure the official Tailscale app is installed
+          and connected on your iPhone or iPad, then tap any listed machine to open an SSH session.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>I see a "Host key mismatch" warning — what should I do?</h3>
+        <p>
+          PocketTerm verifies each server's SSH host key to protect against man-in-the-middle attacks.
+          If you rebuilt the server or rotated its SSH keys, tap <strong>Forget Old Key &amp; Reconnect</strong>
+          on the warning dialog, or remove the old entry under <strong>Settings &rarr; Known Hosts</strong>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>How do I change terminal font size or color theme?</h3>
+        <p>
+          Tap the <strong>Settings</strong> gear icon from either the host list or an active terminal
+          session. Font size (10–22 pt) and theme (Dark, Solarized Dark, Light) update immediately
+          without disconnecting your session.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Why did my session disconnect after switching apps?</h3>
+        <p>
+          iOS suspends background network sockets after a short time to save battery. When you return
+          to PocketTerm, a <strong>Connection lost</strong> banner appears so you can reconnect with one tap.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        PocketTerm works with Tailscale SSH; Tailscale is a trademark of Tailscale Inc.
+        PocketTerm is an independent app and is not affiliated with or endorsed by Tailscale Inc.
+      </p>
+      <p><a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+  </main>
+</body>
+</html>

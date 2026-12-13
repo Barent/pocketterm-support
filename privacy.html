@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketTerm — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --accent: #18a957;
+      --border: #d2d2d7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141b;
+        --surface: #171f2a;
+        --text: #f2f4f8;
+        --muted: #9aa5b1;
+        --accent: #3ddc84;
+        --border: #263241;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .updated {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.2rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PocketTerm Privacy Policy</h1>
+      <p class="updated">Last updated: December 13, 2026</p>
+    </header>
+
+    <div class="summary">
+      <strong>The short version:</strong> PocketTerm collects no personal data, runs no analytics
+      or advertising SDKs, and has no developer-operated servers.
+    </div>
+
+    <p>
+      PocketTerm ("the App") is a native SSH client for iPhone and iPad. This policy explains what
+      data the App handles and where it is stored.
+    </p>
+
+    <h2>1. Data We Collect</h2>
+    <p>
+      <strong>None.</strong> PocketTerm has no accounts, no analytics SDKs, no advertising SDKs,
+      and no third-party crash-reporting services. We do not collect, transmit, sell, or share any
+      personal information.
+    </p>
+
+    <h2>2. Data Stored On Your Device</h2>
+    <p>All data created or used by PocketTerm stays on your device:</p>
+    <ul>
+      <li>
+        <strong>SSH host configurations</strong> (display name, hostname/IP, port, username) are
+        stored locally in the App's sandboxed documents directory.
+      </li>
+      <li>
+        <strong>Passwords</strong> are stored exclusively in the iOS Keychain, protected by your
+        device's Keychain access controls. They are never stored in plain text and never leave your
+        device except as SSH authentication payloads sent directly to the server you connect to.
+      </li>
+      <li>
+        <strong>Known host keys</strong> (server public keys used to verify host identity) are
+        stored locally so the App can detect server key changes.
+      </li>
+      <li>
+        <strong>Terminal preferences</strong> (font size and color theme) are stored locally in
+        <code>UserDefaults</code>.
+      </li>
+      <li>
+        <strong>Tailscale API token (optional):</strong> if you choose to enable the optional
+        Tailscale machine list, your personal API token is stored in the iOS Keychain on your
+        device and can be removed at any time inside the App.
+      </li>
+    </ul>
+    <p>
+      Uninstalling PocketTerm removes its local app data from your device.
+    </p>
+
+    <h2>3. Network Connections</h2>
+    <p>PocketTerm makes outbound network connections only at your explicit direction:</p>
+    <ul>
+      <li>
+        <strong>Directly to SSH servers you specify.</strong> All terminal traffic goes straight
+        from your device to your server and is encrypted by the SSH protocol.
+      </li>
+      <li>
+        <strong>To <code>api.tailscale.com</code> (optional):</strong> only if you configure a
+        Tailscale API token, the App calls the Tailscale API to list the machines on your own
+        tailnet. No other data is sent.
+      </li>
+    </ul>
+    <p>
+      PocketTerm does not connect to any developer servers, tracking endpoints, or ad networks,
+      and its Apple Privacy Manifest (<code>PrivacyInfo.xcprivacy</code>) declares zero data
+      collection and zero tracking.
+    </p>
+
+    <h2>4. Children's Privacy</h2>
+    <p>
+      PocketTerm is not directed to children and does not collect data from anyone, including
+      children under 13.
+    </p>
+
+    <h2>5. Changes to This Policy</h2>
+    <p>
+      If this Privacy Policy changes in a future update, the revised policy will be posted on this
+      page with an updated revision date.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy, please contact us via
+      <a href="https://github.com/Barent/pocketterm-support/issues">GitHub Support Issues</a>.
+    </p>
+
+    <footer>
+      <p><a href="index.html">&larr; Back to PocketTerm Support</a></p>
+    </footer>
+  </main>
+</body>
+</html>
